@@ -1,0 +1,9 @@
+# Copias de seguridad / datos personales (nunca versionar)
+Diario_copia_*.json
+Diario_registros_*.csv
+*_copia_*.json
+*_registros_*.csv
+*.local
+.env
+.env.*
+.DS_Store

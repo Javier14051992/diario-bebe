@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9f1e9">
+<title>Mi diario de lactancia</title>
+<meta name="description" content="Registro privado de tomas de leche y pañales.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mi diario">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<style>
+:root{color-scheme:light;--bg:#f4f6f1;--panel:#fff;--ink:#203b35;--muted:#75877e;--line:#e4eae3;--green:#316653;--green2:#e8f2e8;--blue:#e8f1f8;--blueink:#466d86;--peach:#f9eee2;--peachink:#9b6f40;--shadow:0 12px 35px #244b3710;--r:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6aa68e;outline-offset:3px}button:disabled{opacity:.45;cursor:default}.app{max-width:980px;margin:auto;padding:28px 20px max(34px,env(safe-area-inset-bottom))}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;gap:14px}.identity{display:flex;gap:12px;align-items:center}.avatar{display:grid;place-items:center;width:53px;height:53px;border-radius:20px;background:#dcebdd;font-size:27px}.eyebrow{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}.identity h1{font-size:26px;line-height:1.1;margin:2px 0 0;letter-spacing:-.7px}.privacy{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:600}.dot{width:7px;height:7px;background:#629b72;border-radius:50%}.hero{background:#dcebdd;border-radius:30px;padding:24px 25px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:16px}.hero h2{font-size:28px;letter-spacing:-1px;margin:0 0 2px;font-weight:750}.hero p{margin:0;color:#526e5d;font-size:14px}.hero button{border:0;border-radius:16px;padding:12px 17px;background:#fcfdf9;font-weight:700;white-space:nowrap;box-shadow:0 3px 8px #21412b0a}.days{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 18px}.day-controls{display:flex;align-items:center;gap:6px}.nav,.outline,.mini{border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:42px;padding:10px 12px;font-weight:650}.nav{font-size:21px;padding:5px 12px;min-height:44px}.date-wrap{position:relative;display:flex;align-items:center;justify-content:center}.date-wrap input{height:44px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font-weight:650;padding:8px 11px;min-width:140px;color-scheme:light}.date-label{text-align:right;font-size:12px;color:var(--muted);font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}.stat{background:var(--panel);border-radius:var(--r);border:1px solid var(--line);padding:16px 15px;min-width:0;box-shadow:var(--shadow)}.stat-icon{display:inline-grid;place-items:center;background:var(--green2);width:38px;height:38px;border-radius:13px;font-size:20px;margin-bottom:12px}.stat:nth-child(3) .stat-icon{background:var(--blue)}.stat:nth-child(4) .stat-icon{background:var(--peach)}.stat-number{font-variant-numeric:tabular-nums;font-size:31px;line-height:1.1;letter-spacing:-1px;font-weight:800}.stat-number small{font-size:14px;font-weight:650;letter-spacing:0;color:var(--muted);margin-left:3px}.stat-label{font-size:12px;font-weight:650;color:var(--muted);margin-top:5px;line-height:1.2}.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}.action{display:flex;align-items:center;gap:9px;justify-content:center;min-height:65px;border:0;border-radius:18px;padding:12px 8px;font-weight:750;font-size:14px;background:#316653;color:#fff;box-shadow:0 5px 14px #31665324}.action:nth-child(2){background:#d9e8d9;color:#2f5946;box-shadow:none}.action:nth-child(3){background:#e2edf5;color:#45677b;box-shadow:none}.action span{font-size:23px}.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:15px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.panel h2{font-size:18px;margin:0;letter-spacing:-.35px}.sub{color:var(--muted);font-size:12px}.record{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}.record:first-child{border-top:0}.record-mark{height:37px;width:37px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:var(--green2)}.record-mark.diaper{background:var(--blue)}.record-name{font-weight:750;font-size:14px}.record-detail{font-size:12px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px}.record-time{text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}.record-actions{display:flex;justify-content:flex-end;gap:4px;margin-top:4px}.edit,.delete{font-size:12px;padding:2px 5px;border:0;border-radius:6px;background:transparent;color:var(--green);font-weight:650}.delete{color:#a1665f}.empty{text-align:center;padding:35px 9px;color:var(--muted);font-size:13px}.empty-icon{font-size:34px;margin-bottom:7px}.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}.last{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.last-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px 15px}.last-card .label{font-size:12px;color:var(--muted);font-weight:650}.last-card .value{font-size:15px;font-weight:750;margin-top:3px}.week{display:flex;flex-direction:column;gap:3px}.week-row{width:100%;border:0;display:grid;grid-template-columns:43px 1fr 54px 27px 27px;align-items:center;gap:7px;background:transparent;text-align:left;padding:9px 5px;border-radius:9px;font-size:12px;font-variant-numeric:tabular-nums}.week-row.selected{background:#edf4ec}.week-row:hover{background:#f1f5ef}.week-row b{font-size:12px}.track{height:8px;background:#eef2ec;border-radius:12px;overflow:hidden}.bar{height:100%;background:#79a98d;border-radius:12px;min-width:0}.week-label{display:grid;grid-template-columns:43px 1fr 54px 27px 27px;gap:7px;font-size:10px;color:var(--muted);padding:0 5px 4px;align-items:end}.right{text-align:right}.section-divider{height:1px;background:var(--line);margin:18px 0}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools button{font-size:12px;min-height:42px;padding:9px 5px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--green);font-weight:650}.foot{font-size:12px;color:var(--muted);text-align:center;margin:24px 0 0}.error-banner{background:#ffeadf;border:1px solid #f4c8b3;border-radius:12px;padding:12px;color:#78442c;margin-bottom:14px}.toast{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10;background:#234b3b;color:white;padding:11px 18px;border-radius:50px;box-shadow:0 5px 25px #0002;font-size:13px;font-weight:650;max-width:90%;text-align:center}.toast[hidden], [hidden]{display:none!important}
+dialog{border:none;background:var(--panel);color:var(--ink);border-radius:26px;padding:0;width:min(94vw,480px);max-height:calc(100dvh - 26px);box-shadow:0 20px 70px #193a3040;overflow:auto}dialog::backdrop{background:#18352b66;backdrop-filter:blur(2px)}.modal-inner{padding:22px}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.modal-head h2{margin:0;font-size:22px;letter-spacing:-.6px}.close{border:0;background:var(--bg);border-radius:50%;width:35px;height:35px;font-size:20px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field>label,.field-label{font-size:13px;font-weight:750}.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:47px;color:var(--ink);padding:10px 11px;width:100%;font-size:16px;min-width:0}.field textarea{min-height:70px;resize:vertical}.field select{appearance:auto}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:1px}.chip{background:var(--bg);border:1px solid var(--line);padding:9px 11px;border-radius:11px;font-size:14px;font-weight:650;min-width:45px}.chip:hover{background:var(--green2)}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{position:relative}.choice input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.choice label{display:flex;align-items:center;justify-content:center;text-align:center;padding:11px 4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:13px;font-weight:650;min-height:48px;cursor:pointer}.choice input:checked+label{background:var(--green2);border-color:#8eb39a;color:var(--green)}.choice input:focus-visible+label{outline:3px solid #6aa68e;outline-offset:2px}.save{border:0;background:var(--green);color:white;font-weight:750;border-radius:15px;width:100%;min-height:51px;margin-top:5px}.form-error{font-size:13px;color:#a64837;margin:7px 0}.hint{font-size:12px;color:var(--muted);margin:3px 0}.fallback{padding:15px;background:#fff2df;color:#714f29}.nonjs{padding:30px}
+@media(min-width:700px){.hero{min-height:112px}.stat{padding:19px}.quick{gap:12px}.app{padding-top:38px}.action{font-size:16px}}
+@media(max-width:699px){.app{padding:20px 13px max(28px,env(safe-area-inset-bottom))}.top{margin-bottom:20px}.hero{padding:19px 16px}.hero h2{font-size:23px}.hero p{font-size:12px}.hero button{font-size:13px;padding:10px 12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:13px;border-radius:19px}.stat-icon{width:32px;height:32px;font-size:17px;margin-bottom:8px}.stat-number{font-size:28px}.quick{gap:7px;position:sticky;top:7px;z-index:3;background:var(--bg);padding:4px 0 7px;margin-bottom:10px}.action{flex-direction:column;gap:2px;padding:8px 4px;min-height:63px;font-size:12px;border-radius:16px;line-height:1.2}.action span{font-size:21px}.cols{grid-template-columns:1fr;gap:12px}.panel{padding:17px}.last{gap:8px;margin-bottom:12px}.last-card{padding:11px 12px}.last-card .value{font-size:14px}.date-label{display:none}.days{margin-bottom:12px}.date-wrap input{min-width:130px;font-size:14px}.privacy{font-size:11px}.avatar{width:46px;height:46px;border-radius:17px}.identity h1{font-size:24px}.eyebrow{font-size:11px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16251f;--panel:#20342b;--ink:#e7f2e7;--muted:#a0b7a9;--line:#31493b;--green:#a5d6b3;--green2:#365444;--blue:#2f4658;--blueink:#b6d2e8;--peach:#594936;--peachink:#edd4a7;--shadow:none}.hero{background:#2c4737}.hero p{color:#b4cbb9}.hero button{background:#46634e}.avatar{background:#345442}.outline,.nav{background:var(--panel)}.date-wrap input{color-scheme:dark}.action:first-child,.save{background:#89ba99;color:#16251f}.action:nth-child(2){background:#365444;color:#e3f0e2}.action:nth-child(3){background:#2f4658;color:#d9eeff}.week-row.selected,.week-row:hover{background:#314b3b}.track{background:#2b4235}.choice input:checked+label{color:#d8f3dc}.form-error,.delete{color:#efa99b}}
+
+.name-button{display:block;color:var(--green);font-size:12px;font-weight:650;border:0;background:transparent;padding:2px 0}
+.install-card{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:14px}
+.install-card strong{font-size:14px}.install-card p{font-size:13px;color:var(--muted);margin:3px 0}.install-card button{background:transparent;border:0;font-size:23px;line-height:1;color:var(--muted);padding:0 3px}
+.install-help{font-size:13px;background:transparent;color:var(--green);border:0;font-weight:650;text-align:left;padding:7px 0}
+body{font-size:16px}.record-name{font-size:15px}.stat-label{font-size:13px}.record-detail,.record-time{font-size:13px}
+@media(max-width:699px){.top{align-items:flex-start}.privacy{padding-top:8px;max-width:130px;text-align:right}.identity{align-items:center}.name-button{font-size:12px}.quick .action{font-size:14px;min-height:70px}.field>label,.field-label{font-size:14px}.tools button{font-size:13px}}
+</style>
+</head>
+<body>
+<noscript><div class="nonjs">Para usar el diario, abre este archivo en un navegador con JavaScript activado.</div></noscript>
+<main class="app">
+<header class="top">
+<div class="identity"><div class="avatar" aria-hidden="true">🌙</div><div><div class="eyebrow">DIARIO DE LACTANCIA</div><h1 id="babyName">Mi bebé</h1><button type="button" class="name-button" id="nameButton">Editar nombre</button></div></div>
+<div class="privacy"><span class="dot"></span><span id="storageStatus">Solo en este dispositivo</span></div>
+</header>
+<div class="install-card" id="installCard" hidden><div><strong>Usa el diario como una app</strong><p>En Safari, pulsa Compartir y luego «Añadir a pantalla de inicio».</p></div><button id="dismissInstall" type="button" aria-label="Ocultar instrucciones">×</button></div><div id="storageWarning" class="error-banner" hidden>No se ha podido guardar en el navegador. Exporta una copia de seguridad antes de cerrar.</div>
+<section class="hero"><div><h2 id="heroTitle">El diario de hoy</h2><p id="heroSubtitle"></p></div><button id="todayButton" type="button">Hoy</button></section>
+<div class="days"><div class="day-controls"><button type="button" class="nav" id="prev" aria-label="Día anterior">‹</button><div class="date-wrap"><input type="date" id="selectedDate" aria-label="Seleccionar fecha"></div><button type="button" class="nav" id="next" aria-label="Día siguiente">›</button></div><div id="dayLabel" class="date-label"></div></div>
+<section class="stats" aria-label="Resumen del día">
+<div class="stat"><div class="stat-icon" aria-hidden="true">🍼</div><div class="stat-number" id="mlCount">0<small>ml</small></div><div class="stat-label">Leche en biberón</div></div>
+<div class="stat"><div class="stat-icon" aria-hidden="true">🕒</div><div class="stat-number" id="feedCount">0</div><div class="stat-label">Tomas totales</div><div class="stat-label" id="feedBreakdown"></div></div>
+<div class="stat"><div class="stat-icon" aria-hidden="true">💧</div><div class="stat-number" id="wetCount">0</div><div class="stat-label">Pipís</div></div>
+<div class="stat"><div class="stat-icon" aria-hidden="true">🟤</div><div class="stat-number" id="dirtyCount">0</div><div class="stat-label">Popós</div></div>
+</section>
+<nav class="quick" aria-label="Registrar">
+<button class="action" data-add="bottle" type="button"><span aria-hidden="true">🍼</span>Biberón</button>
+<button class="action" data-add="breast" type="button"><span aria-hidden="true">🤱</span>Pecho</button>
+<button class="action" data-add="diaper" type="button"><span aria-hidden="true">💧</span>Pañal</button>
+</nav>
+<section class="last" aria-label="Últimos registros">
+<div class="last-card"><div class="label">Última toma registrada</div><div class="value" id="lastFeed">Sin registros</div></div>
+<div class="last-card"><div class="label">Último cambio registrado</div><div class="value" id="lastDiaper">Sin registros</div></div>
+</section>
+<div class="cols">
+<section class="panel"><div class="panel-head"><h2>Actividad del día</h2><span class="sub" id="eventCount">0 registros</span></div><div id="activity"></div></section>
+<section class="panel"><div class="panel-head"><h2>Últimos 7 días</h2><span class="sub">Toca un día</span></div><div class="week-label"><span>Día</span><span>Leche</span><span class="right">ml</span><span class="right" title="Pipís">💧</span><span class="right" title="Popós">🟤</span></div><div class="week" id="week"></div><div class="section-divider"></div><div class="panel-head"><h2>Mis datos</h2></div><div class="tools"><button id="exportJson" type="button">Copia de seguridad</button><button id="importJson" type="button">Restaurar / importar</button><button id="exportCsv" type="button">Exportar a CSV</button></div><input hidden type="file" id="importFile" accept=".json,application/json"><p class="hint">Los registros se guardan en este navegador. Las copias permiten recuperarlos al cambiar de móvil.</p><button class="install-help" id="installHelp" type="button">Cómo añadir a la pantalla de inicio</button></section>
+</div>
+
+</main>
+<dialog id="entryDialog" aria-labelledby="modalTitle">
+<form id="entryForm" class="modal-inner">
+<div class="modal-head"><h2 id="modalTitle">Registrar toma</h2><button class="close" type="button" id="closeDialog" aria-label="Cerrar">×</button></div>
+<div class="split"><div class="field"><label for="entryDate">Fecha</label><input id="entryDate" type="date" required></div><div class="field"><label for="entryTime">Hora</label><input id="entryTime" type="time" required></div></div>
+<div id="bottleFields">
+<div class="field"><label for="milkType">Tipo de leche</label><select id="milkType"><option value="formula">Fórmula</option><option value="extracted">Leche materna extraída</option><option value="mixed">Mixta</option><option value="other">Otra</option></select></div>
+<div class="field"><label for="amount">Cantidad tomada (ml)</label><input type="number" id="amount" min="1" max="2000" step="1" placeholder="Ej. 40" inputmode="numeric"><div class="chips" id="amountChips"></div></div>
+</div>
+<div id="breastFields" hidden>
+<div class="field"><span class="field-label">Lado</span><div class="choices"><div class="choice"><input type="radio" name="side" id="left" value="left"><label for="left">Izquierdo</label></div><div class="choice"><input type="radio" name="side" id="right" value="right"><label for="right">Derecho</label></div><div class="choice"><input type="radio" name="side" id="both" value="both" checked><label for="both">Ambos</label></div></div></div>
+<div class="field"><label for="duration">Duración aproximada (min)</label><input id="duration" type="number" min="1" max="720" step="1" inputmode="numeric" placeholder="Opcional"><div class="chips" id="durationChips"></div><p class="hint">El pecho directo no se suma en mililitros.</p></div>
+</div>
+<div id="diaperFields" hidden><div class="field"><span class="field-label">¿Qué había en el pañal?</span><div class="choices"><div class="choice"><input type="radio" name="diaper" id="wet" value="wet" checked><label for="wet">💧 Pipí</label></div><div class="choice"><input type="radio" name="diaper" id="dirty" value="dirty"><label for="dirty">🟤 Popó</label></div><div class="choice"><input type="radio" name="diaper" id="bothDiaper" value="both"><label for="bothDiaper">Ambos</label></div></div></div></div>
+<div class="field"><label for="notes">Notas (opcional)</label><textarea id="notes" maxlength="400" placeholder="Añade algo que quieras recordar"></textarea></div>
+<div id="formError" class="form-error" hidden role="alert"></div>
+<button class="save" id="saveEntry" type="submit">Guardar registro</button>
+</form>
+</dialog>
+<dialog id="nameDialog" aria-labelledby="nameTitle"><form id="nameForm" class="modal-inner"><div class="modal-head"><h2 id="nameTitle">Nombre del bebé</h2><button class="close" type="button" id="closeName" aria-label="Cerrar">×</button></div><div class="field"><label for="nameInput">Nombre (solo en este dispositivo)</label><input id="nameInput" maxlength="40" type="text" placeholder="Mi bebé" autocomplete="off"></div><button class="save" type="submit">Guardar nombre</button></form></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="modal-inner"><div class="modal-head"><h2 id="helpTitle">Añadir a inicio</h2><button type="button" class="close" id="closeHelp" aria-label="Cerrar">×</button></div><ol><li>Abre esta página en Safari.</li><li>Pulsa el botón Compartir.</li><li>Selecciona «Añadir a pantalla de inicio» y confirma.</li></ol><p class="hint">Empieza a registrar las tomas desde el nuevo icono. Si ya tienes registros en Safari, exporta una copia e impórtala al abrir la app desde inicio.</p></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='diario.lactancia.v1';
+const NAME_KEY='diario.lactancia.nombre';
+const pad=n=>String(n).padStart(2,'0');
+const dateKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dateKey(new Date());
+const validDate=s=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T12:00:00');return !isNaN(d)&&dateKey(d)===s;};
+const validTime=s=>typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const changeDate=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return dateKey(d)};
+const spanishDate=s=>new Date(s+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const shortDate=s=>new Date(s+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric'}).replace('.','');
+const milk={formula:'Fórmula',extracted:'Leche materna extraída',mixed:'Mixta',other:'Otra'};
+const sides={left:'Izquierdo',right:'Derecho',both:'Ambos'};
+const diapers={wet:'Pipí',dirty:'Popó',both:'Pipí y popó'};
+const emoji={bottle:'🍼',breast:'🤱',diaper:'💧'};
+let records=[], selected=today(), mode='bottle', editing=null, toastTimer, storageAvailable=true;
+function uid(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
+function normalize(r){
+  if(!r||typeof r!=='object'||!['bottle','breast','diaper'].includes(r.type)||!validDate(r.date)||!validTime(r.time)||typeof r.id!=='string'||!r.id||r.id.length>150)return null;
+  let x={id:r.id,type:r.type,date:r.date,time:r.time,notes:typeof r.notes==='string'?r.notes.slice(0,400):''};
+  if(x.type==='bottle'){if(!Object.prototype.hasOwnProperty.call(milk,r.milk)||!Number.isInteger(r.amount)||r.amount<1||r.amount>2000)return null;x.milk=r.milk;x.amount=r.amount;}
+  if(x.type==='breast'){if(!Object.prototype.hasOwnProperty.call(sides,r.side)||!(r.duration===null||r.duration===undefined||Number.isInteger(r.duration)&&r.duration>=1&&r.duration<=720))return null;x.side=r.side;x.duration=r.duration??null}
+  if(x.type==='diaper'){if(!Object.prototype.hasOwnProperty.call(diapers,r.diaper))return null;x.diaper=r.diaper}
+  return x;
+}
+function setStorageWarning(message){storageAvailable=false;$('storageStatus').textContent='Sin guardado local';$('storageWarning').hidden=false;if(message)$('storageWarning').textContent=message;}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(!Array.isArray(parsed)||parsed.some(r=>!normalize(r)))throw Error('Datos dañados');records=parsed.map(normalize)}localStorage.setItem(KEY,JSON.stringify(records));}catch(e){setStorageWarning('El guardado local no está disponible o no se ha podido leer. No se sobrescribirán los datos anteriores si existe un error de lectura. Exporta una copia antes de cerrar.');}}
+function persist(){if(!storageAvailable)return false;try{localStorage.setItem(KEY,JSON.stringify(records));return true;}catch(e){setStorageWarning();return false;}}
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2800);}
+function stat(day){
+ let t={ml:0,feed:0,wet:0,dirty:0,breast:0,bottles:0,minutes:0,diapers:0};
+ for(const r of records){if(r.date!==day)continue;if(r.type==='bottle'){t.ml+=r.amount;t.feed++;t.bottles++}else if(r.type==='breast'){t.feed++;t.breast++;t.minutes+=r.duration||0}else{t.diapers++;if(r.diaper==='wet'||r.diaper==='both')t.wet++;if(r.diaper==='dirty'||r.diaper==='both')t.dirty++}}
+ return t;
+}
+const newest=(a,b)=>(b.date+'T'+b.time).localeCompare(a.date+'T'+a.time)||b.id.localeCompare(a.id);
+function recordLabel(r){return r.type==='bottle'?'Biberón · '+r.amount+' ml':r.type==='breast'?'Pecho'+(r.duration?' · '+r.duration+' min':''):diapers[r.diaper]}
+function recordDetail(r){return (r.type==='bottle'?milk[r.milk]:r.type==='breast'?('Lado: '+sides[r.side]):'Pañal')+(r.notes?' · '+r.notes:'')}
+function timeLabel(r){return r.date===today()?r.time:r.date===changeDate(today(),-1)?'Ayer, '+r.time:r.date.slice(8)+'/'+r.date.slice(5,7)+'/'+r.date.slice(0,4)+', '+r.time}
+function textEl(tag,cls,content){let e=document.createElement(tag);if(cls)e.className=cls;e.textContent=content;return e}
+function setDate(d){if(!validDate(d))return;selected=d;render()}
+function render(){
+ $('selectedDate').value=selected;let date=spanishDate(selected);$('heroTitle').textContent=selected===today()?'El diario de hoy':date.charAt(0).toUpperCase()+date.slice(1).split(',')[0];$('heroSubtitle').textContent=date.charAt(0).toUpperCase()+date.slice(1);$('dayLabel').textContent=selected===today()?'Hoy':selected===changeDate(today(),-1)?'Ayer':'Registro histórico';
+ const t=stat(selected);$('mlCount').replaceChildren(document.createTextNode(t.ml),textEl('small','','ml'));$('feedCount').textContent=t.feed;$('feedBreakdown').textContent=t.bottles+' biberón · '+t.breast+' pecho'+(t.minutes?' · '+t.minutes+' min':'');$('wetCount').textContent=t.wet;$('dirtyCount').textContent=t.dirty;
+ $('lastFeed').textContent=records.filter(r=>r.type!=='diaper'&&r.date+'T'+r.time<=today()+'T'+pad(new Date().getHours())+':'+pad(new Date().getMinutes())).sort(newest).map(r=>timeLabel(r)+' · '+(r.type==='bottle'?r.amount+' ml':'Pecho'))[0]||'Sin registros';
+ $('lastDiaper').textContent=records.filter(r=>r.type==='diaper'&&r.date+'T'+r.time<=today()+'T'+pad(new Date().getHours())+':'+pad(new Date().getMinutes())).sort(newest).map(r=>timeLabel(r)+' · '+diapers[r.diaper])[0]||'Sin registros';
+ const list=records.filter(r=>r.date===selected).sort(newest);$('eventCount').textContent=list.length+' '+(list.length===1?'registro':'registros');const activity=$('activity');activity.replaceChildren();
+ if(!list.length){const empty=textEl('div','empty','');empty.append(textEl('div','empty-icon','☁️'),textEl('strong','','Todavía no hay registros'),textEl('div','','Registra una toma o un pañal con los botones de arriba.'));activity.append(empty)}
+ for(const r of list){let row=textEl('div','record',''),mark=textEl('div','record-mark '+(r.type==='diaper'?'diaper':''),emoji[r.type]),body=textEl('div','',''),right=textEl('div','',''),actions=textEl('div','record-actions','');body.append(textEl('div','record-name',recordLabel(r)),textEl('div','record-detail',recordDetail(r)));right.append(textEl('div','record-time',r.time));const e=textEl('button','edit','Editar');e.type='button';e.addEventListener('click',()=>openEntry(r.type,r));const del=textEl('button','delete','Borrar');del.type='button';del.addEventListener('click',()=>{if(confirm('¿Borrar este registro de '+recordLabel(r)+' a las '+r.time+'?')){records=records.filter(x=>x.id!==r.id);const stored=persist();render();toast(stored?'Registro borrado':'Registro borrado de la sesión; exporta una copia.')}});actions.append(e,del);right.append(actions);row.append(mark,body,right);activity.append(row)}
+ const end=selected>today()||selected<changeDate(today(),-6)?selected:today(), days=Array.from({length:7},(_,i)=>changeDate(end,-i));const max=Math.max(1,...days.map(d=>stat(d).ml));const week=$('week');week.replaceChildren();
+ for(const d of days){let st=stat(d),row=textEl('button','week-row'+(d===selected?' selected':''),'');row.type='button';row.setAttribute('aria-label',spanishDate(d)+', '+st.ml+' mililitros, '+st.wet+' pipís, '+st.dirty+' popós');let track=textEl('div','track',''),bar=textEl('div','bar','');bar.style.width=(st.ml/max*100)+'%';track.append(bar);row.append(textEl('b','',d===today()?'Hoy':shortDate(d)),track,textEl('span','right',st.ml),textEl('span','right',st.wet),textEl('span','right',st.dirty));row.addEventListener('click',()=>setDate(d));week.append(row)}
+}
+function showDialog(d){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
+function openEntry(type,r=null){
+ mode=type;editing=r?.id||null;$('entryForm').reset();$('formError').hidden=true;
+ $('modalTitle').textContent=(r?'Editar ':'Registrar ')+({bottle:'biberón',breast:'pecho',diaper:'pañal'}[type]);
+ $('bottleFields').hidden=type!=='bottle';$('breastFields').hidden=type!=='breast';$('diaperFields').hidden=type!=='diaper';
+ $('amount').required=type==='bottle';$('entryDate').value=r?.date||selected;const now=new Date();$('entryTime').value=r?.time||pad(now.getHours())+':'+pad(now.getMinutes());$('notes').value=r?.notes||'';
+ if(r&&type==='bottle'){$('milkType').value=r.milk;$('amount').value=r.amount}
+ if(r&&type==='breast'){document.querySelector('input[name="side"][value="'+r.side+'"]').checked=true;$('duration').value=r.duration??''}
+ if(r&&type==='diaper'){document.querySelector('input[name="diaper"][value="'+r.diaper+'"]').checked=true}
+ showDialog($('entryDialog'));
+}
+function error(msg){$('formError').textContent=msg;$('formError').hidden=false}
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();let r={id:editing||uid(),type:mode,date:$('entryDate').value,time:$('entryTime').value,notes:$('notes').value.trim()};
+ if(mode==='bottle'){r.milk=$('milkType').value;r.amount=Number($('amount').value)}
+ if(mode==='breast'){r.side=document.querySelector('input[name="side"]:checked')?.value;r.duration=$('duration').value===''?null:Number($('duration').value)}
+ if(mode==='diaper'){r.diaper=document.querySelector('input[name="diaper"]:checked')?.value}
+ r=normalize(r);if(!r){error('Revisa la fecha, la hora y los datos del registro.');return}
+ if(editing)records=records.map(x=>x.id===editing?r:x);else records.push(r);
+ const stored=persist();$('entryDialog').close();setDate(r.date);toast(stored?'Registro guardado':'Registro añadido a la sesión; exporta una copia.');
+});
+function chips(target,input,values,suffix){for(const v of values){const b=textEl('button','chip',v+suffix);b.type='button';b.addEventListener('click',()=>{$(input).value=v});$(target).append(b)}}
+chips('amountChips','amount',[20,30,40,50,60,90,120],' ml');chips('durationChips','duration',[5,10,15,20,30],' min');
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openEntry(b.dataset.add));$('closeDialog').onclick=()=>$('entryDialog').close();$('selectedDate').onchange=e=>setDate(e.target.value);$('prev').onclick=()=>setDate(changeDate(selected,-1));$('next').onclick=()=>setDate(changeDate(selected,1));$('todayButton').onclick=()=>setDate(today());
+function download(filename,data,mime){try{const url=URL.createObjectURL(new Blob([data],{type:mime}));let a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}catch(e){alert('No se pudo iniciar la descarga.')}}
+$('exportJson').onclick=()=>download('Diario_copia_'+today()+'.json',JSON.stringify({format:'diario-lactancia',version:1,exportedAt:new Date().toISOString(),records},null,2),'application/json');
+const escCsv=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"';
+$('exportCsv').onclick=()=>{const header=['Fecha','Hora','Tipo','Tipo de leche','Cantidad (ml)','Lado','Duración (min)','Pipí','Popó','Notas'];const rows=records.slice().sort(newest).reverse().map(r=>[r.date,r.time,r.type==='bottle'?'Biberón':r.type==='breast'?'Pecho':'Pañal',milk[r.milk]||'',r.amount??'',sides[r.side]||'',r.duration??'',r.type==='diaper'?(r.diaper==='wet'||r.diaper==='both'?'Sí':'No'):'',r.type==='diaper'?(r.diaper==='dirty'||r.diaper==='both'?'Sí':'No'):'',r.notes]);download('Diario_registros_'+today()+'.csv','\uFEFF'+[header,...rows].map(row=>row.map(escCsv).join(';')).join('\r\n'),'text/csv;charset=utf-8');};
+$('importJson').onclick=()=>$('importFile').click();
+$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{if(file.size>15*1024*1024)throw Error('Archivo demasiado grande');const json=JSON.parse(await file.text());if(json.format!=='diario-lactancia'||json.version!==1||!Array.isArray(json.records))throw Error('Formato incorrecto');const normalized=json.records.map(normalize);if(normalized.some(x=>!x))throw Error('Registros incorrectos');const unique=new Map(records.map(r=>[r.id,r]));let added=0;for(const r of normalized){if(!unique.has(r.id)){unique.set(r.id,r);added++}}if(!confirm('¿Importar '+added+' registros nuevos? Los registros que ya tienes no se modificarán.'))return;records=[...unique.values()];const stored=persist();render();toast(stored?'Importación completada: '+added+' nuevos':'Importados en esta sesión; exporta una copia.')}catch(err){alert('No se puede importar esta copia. Comprueba que sea un JSON de este diario.')}});
+load();render();
+function readName(){try{return localStorage.getItem(NAME_KEY)||'Mi bebé'}catch(e){return 'Mi bebé'}}
+$('babyName').textContent=readName();
+$('nameButton').addEventListener('click',()=>{showDialog($('nameDialog'));$('nameInput').value=readName()==='Mi bebé'?'':readName();});
+$('closeName').onclick=()=>$('nameDialog').close();
+$('nameForm').onsubmit=e=>{e.preventDefault();const name=$('nameInput').value.trim().slice(0,40)||'Mi bebé';try{localStorage.setItem(NAME_KEY,name);$('babyName').textContent=name;$('nameDialog').close();toast('Nombre guardado')}catch(err){$('babyName').textContent=name;$('nameDialog').close();toast('Nombre cambiado solo en esta sesión.')}};
+const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+let dismissed=false;try{dismissed=localStorage.getItem('diario.lactancia.installDismissed')==='1'}catch{}
+if(!standalone&&!dismissed&&/iPad|iPhone|iPod/.test(navigator.userAgent))$('installCard').hidden=false;
+$('dismissInstall').onclick=()=>{$('installCard').hidden=true;try{localStorage.setItem('diario.lactancia.installDismissed','1')}catch{}};
+$('installHelp').onclick=()=>showDialog($('helpDialog'));
+$('closeHelp').onclick=()=>$('helpDialog').close();
+window.addEventListener('storage',e=>{if(e.key===KEY){try{const arr=JSON.parse(e.newValue||'[]');if(Array.isArray(arr)&&arr.every(r=>normalize(r))){records=arr.map(normalize);render()}}catch{}}if(e.key===NAME_KEY)$('babyName').textContent=readName()});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>{}));}
+
+</script>
+</body>
+</html>
